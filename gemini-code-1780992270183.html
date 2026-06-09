@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScratchGenius AI // Advanced Scratch Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="glowing-orb orb-1"></div>
+        <div class="glowing-orb orb-2"></div>
+        <div class="grid-lines"></div>
+    </div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid to-robot"></i>
+                <h2>ScratchGenius <span>AI</span></h2>
+            </div>
+            
+            <button class="new-chat-btn" id="newChatBtn">
+                <i class="fa-solid fa-plus"></i> New Project Engine
+            </button>
+
+            <nav class="ai-modes">
+                <h3>AI ARCHETYPES</h3>
+                <div class="mode-item active" data-mode="expert"><i class="fa-solid fa-brain"></i> Scratch Expert Mode</div>
+                <div class="mode-item" data-mode="game"><i class="fa-solid fa-gamepad"></i> Game Design Mode</div>
+                <div class="mode-item" data-mode="bug"><i class="fa-solid fa-bug-slash"></i> Bug Fix Mode</div>
+                <div class="mode-item" data-mode="analyzer"><i class="fa-solid fa-chart-simple"></i> Project Analyzer</div>
+                <div class="mode-item" data-mode="tutorial"><i class="fa-solid fa-graduation-cap"></i> Tutorial Mode</div>
+                <div class="mode-item" data-mode="optimize"><i class="fa-solid fa-bolt"></i> Optimization Mode</div>
+            </nav>
+
+            <div class="history-section">
+                <h3>CHAT LOGS</h3>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="chatSearch" placeholder="Search logs...">
+                </div>
+                <div class="history-list" id="historyList">
+                    </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="exportChatBtn" title="Export Conversations"><i class="fa-solid fa-download"></i> Export</button>
+                <button id="shortcutsBtn" title="Keyboard Shortcuts"><i class="fa-solid fa-keyboard"></i> Shortcuts</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="current-mode-display">
+                    <i class="fa-solid fa-brain" id="currentModeIcon"></i>
+                    <span id="currentModeText">Scratch Expert Mode</span>
+                </div>
+                <div class="quick-tools">
+                    <button class="tool-btn" data-tool="block-gen"><i class="fa-solid fa-cubes"></i> Block Gen</button>
+                    <button class="tool-btn" data-tool="idea-gen"><i class="fa-solid fa-lightbulb"></i> Idea Gen</button>
+                    <button class="tool-btn" data-tool="sprite-assist"><i class="fa-solid fa-paint-brush"></i> Sprite Asset</button>
+                    <button class="tool-btn" data-tool="debugger"><i class="fa-solid fa-wrench"></i> Debugger</button>
+                </div>
+            </header>
+
+            <div class="interface-grid">
+                <section class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="message-content">
+                                <p>System Initialization Complete. I am <strong>ScratchGenius AI</strong>. Ready to draft advanced execution blocks, calculate Raycasting trigonometry, fix synchronization issues, or build deep local physics architectures.</p>
+                                <p>Drop a file or type a design request below to begin.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-dropzone" id="dropzone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Drop <code>.sb3</code> project files here to execute comprehensive analysis</p>
+                    </div>
+
+                    <div class="input-container">
+                        <textarea id="userInput" placeholder="Ask anything about Scratch (e.g., 'Make a complex platforming collision system')... (Press Ctrl+Enter to send)"></textarea>
+                        <button id="sendBtn" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </section>
+
+                <section class="workspace-inspector">
+                    <div class="workspace-header">
+                        <h3><i class="fa-solid fa-network-wired"></i> Visual Engine Canvas</h3>
+                        <button id="saveProjectBtn" class="action-btn-sm"><i class="fa-solid fa-floppy-disk"></i> Save Architecture</button>
+                    </div>
+                    <div class="workspace-body" id="workspaceCanvas">
+                        <div class="empty-canvas-notice">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <p>Generate functional code or open special tools to render interactive visual block blueprints here.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="shortcutsModal">
+        <div class="modal-content">
+            <h3><i class="fa-solid fa-keyboard"></i> Quick System Hotkeys</h3>
+            <table class="shortcuts-table">
+                <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Transmit Prompt to AI Model</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>I</kbd></td><td>Wipe Console & Clear Canvas</td></tr>
+                <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Trigger Quick Block Generator</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Dismiss Overlay Terminals</td></tr>
+            </table>
+            <button class="close-modal-btn" id="closeModalBtn">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
